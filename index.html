@@ -29,6 +29,14 @@
         <link rel='shortcut icon' href='images/icons/favicon.ico' />
         <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Roboto:200,300">
         <link rel="stylesheet" type="text/css" href="styles/index.css" media="screen" />
+        <script>
+            document.querySelectorAll('.external-link').forEach(link => {
+                link.addEventListener('click', event => {
+                    event.preventDefault();
+                    window.location.href = link.href;
+                });
+            });
+        </script>
   </head>
 
     <body>
@@ -64,7 +72,19 @@
                         You may doubt what I'm saying but what if I'm correct and, being dead, it's too late to accept God's grace - so immense and free?
                     </p>      
                     <p>
-                        Contact me for a friendly chat and I'll tell you about freedom and peace that can only be found in Jesus Christ. <a href="tel:410-620-1286">410-620-1286</a> or <a href="sms:4106201286?body=Hi, Bill. Can we chat about what I read on your website?  Thx!">text me</a> or email <a href="mailto:bill.girten@proton.me?subject=I saw your website&body=Hello, I was wondering if we could chat?">bill.girten@proton.me</a>.
+                        Contact me for a friendly chat and I'll tell you about freedom and peace
+                        that can only be found in Jesus Christ.
+                        <a class="external-link" href="tel:4106201286">410-620-1286</a>
+                        or
+                        <a class="external-link"
+                        href="sms:4106201286?body=Hi%2C%20Bill.%20Can%20we%20chat%20about%20what%20I%20read%20on%20your%20website%3F%20Thx!">
+                        text me
+                        </a>
+                        or email
+                        <a class="external-link"
+                        href="mailto:bill.girten@proton.me?subject=I%20saw%20your%20website&body=Hello%2C%20I%20was%20wondering%20if%20we%20could%20chat%3F">
+                        bill.girten@proton.me
+                        </a>.
                     </p>
                     <br/>
                 </div>
