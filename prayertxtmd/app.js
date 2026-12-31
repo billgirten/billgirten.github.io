@@ -25,32 +25,47 @@
         const params = new URLSearchParams(window.location.search);
         const queryName = params.get('name')?.trim();
 
-        if (queryName) {
-            localStorage.setItem(USER_KEY, queryName);
+        let userName = '';
 
+        try {
+            userName = localStorage.getItem(USER_KEY) || '';
+        } catch {
+            // Storage unavailable
+        }
+
+        // Query-string name takes precedence.
+        if (queryName) {
+            userName = queryName;
+        }
+
+        // Ask if no username is available.
+        while (!userName.trim()) {
+            const input = prompt('Please enter your first name:');
+
+            if (input === null) {
+                return null;
+            }
+
+            userName = input.trim();
+        }
+
+        // Save the username in this application's storage.
+        try {
+            localStorage.setItem(USER_KEY, userName);
+        } catch {
+            console.warn('Unable to save username.');
+        }
+
+        // Remove the query string if one was supplied.
+        if (queryName) {
             window.history.replaceState(
                 {},
                 '',
                 window.location.pathname
             );
-
-            return queryName;
         }
 
-        return localStorage.getItem(USER_KEY);
-    }
-
-    // IMPORTANT: Initialize the username!
-    const userName = getUserName();
-
-    if (!userName) {
-        list.textContent =
-            'No volunteer assigned. Please open your personalized link.';
-
-        summary.textContent = '';
-        empty.hidden = true;
-
-        return;
+        return userName;
     }
 
     // --------------------------------------------------
