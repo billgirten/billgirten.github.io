@@ -1,4 +1,6 @@
 window.DAILY_CONTACTS = [
-  { id: "md-000000", phone: "4106201286" },
-  { id: "md-000001", phone: "4433506979" }
+    { id: "1001", phone: "2055550101", userName: "Bill" },
+    { id: "1002", phone: "2055550102", userName: "Bill" },
+    { id: "1003", phone: "2055550103", userName: "Bob" },
+    { id: "1004", phone: "2055550104", userName: "Bob" }
 ];
