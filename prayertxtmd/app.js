@@ -34,6 +34,10 @@
       const sms = document.createElement('a'); sms.className = 'button'; sms.textContent = 'Text';
       const normalized = c.phone.length === 10 ? `+1${c.phone}` : `+${c.phone}`;
       sms.href = `sms:${normalized}?body=${encodeURIComponent(MESSAGE)}`;
+      sms.addEventListener('click', (event) => {
+          event.preventDefault();
+          window.location.href = sms.href;
+      });
       const done = document.createElement('button'); done.type = 'button'; done.textContent = 'Mark contacted';
       done.addEventListener('click', () => {
         if (!confirm(`Confirm you sent the text to ${c.phone}?`)) return;
