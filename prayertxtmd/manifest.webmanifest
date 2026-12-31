@@ -1,6 +1,6 @@
 {
-  "name": "Prayer Text MD",
-  "short_name": "Prayer Text",
+  "name": "PrayerText",
+  "short_name": "PrayerText",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
