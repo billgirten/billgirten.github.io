@@ -1,12 +1,12 @@
 (() => {
   'use strict';
-  const MESSAGE = `*Happy New Year!*
+  const MESSAGE = `*** Happy New Year! ****
   
   I'm reaching out to see if you want me to pray for you, today?
   If so, reply YES - God knows who you are and what you need.
   If not, then have a wonderful day.
 
-  *Either way, I will not send you any more messages*`;
+  Either way, I will not send you any more messages.`;
   const KEY = 'prayertxtmd-contacted-v1';
   const list = document.querySelector('#list');
   const summary = document.querySelector('#summary');
