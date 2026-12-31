@@ -100,8 +100,7 @@
                 typeof contact.userName === 'string' &&
                 contact.userName.trim().toLowerCase() ===
                     userName.toLowerCase()
-            )
-            .slice(0, 10)
+            ) //.slice(0, 10)
         : [];
 
     // --------------------------------------------------
