@@ -25,26 +25,32 @@
         const params = new URLSearchParams(window.location.search);
         const queryName = params.get('name')?.trim();
 
-        // A name supplied in the URL takes precedence.
         if (queryName) {
             localStorage.setItem(USER_KEY, queryName);
+
             window.history.replaceState(
-              {},
-              '',
-              window.location.pathname
+                {},
+                '',
+                window.location.pathname
             );
+
             return queryName;
         }
 
-        // Otherwise, use the previously stored name.
-        const storedName = localStorage.getItem(USER_KEY);
+        return localStorage.getItem(USER_KEY);
+    }
 
-        if (storedName) {
-            return storedName;
-        }
+    // IMPORTANT: Initialize the username!
+    const userName = getUserName();
 
-        // No username available.
-        return null;
+    if (!userName) {
+        list.textContent =
+            'No volunteer assigned. Please open your personalized link.';
+
+        summary.textContent = '';
+        empty.hidden = true;
+
+        return;
     }
 
     // --------------------------------------------------
