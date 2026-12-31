@@ -15,7 +15,7 @@
   Either way, I will not send you any more messages.`;
 
     const USER_KEY = 'prayertxtmd-username';
-    const CONTACTED_KEY = 'prayertxtmd-contacted-v1';
+    const CONTACTED_KEY = 'prayertxtmd-contacted-v1.01';
 
     const list = document.querySelector('#list');
     const summary = document.querySelector('#summary');
