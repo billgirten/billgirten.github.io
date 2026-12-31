@@ -1,4 +1,4 @@
-const CACHE = "prayertxtmd-shell-v1";
+const CACHE = "prayertxtmd-shell-v1.01";
 const SHELL = [
   "./",
   "./index.html",

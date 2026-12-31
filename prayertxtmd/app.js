@@ -1,6 +1,10 @@
 (() => {
     'use strict';
 
+    // --------------------------------------------------
+    // Configuration
+    // --------------------------------------------------
+
     const MESSAGE = `*** Happy New Year! ****
   
   I'm reaching out to see if you want me to pray for you, today?
@@ -27,18 +31,19 @@
 
         let userName = '';
 
+        // Retrieve previously stored username.
         try {
             userName = localStorage.getItem(USER_KEY) || '';
         } catch {
-            // Storage unavailable
+            console.warn('Unable to retrieve stored username.');
         }
 
-        // Query-string name takes precedence.
+        // Query-string username takes precedence.
         if (queryName) {
             userName = queryName;
         }
 
-        // Ask if no username is available.
+        // Prompt when no username is available.
         while (!userName.trim()) {
             const input = prompt('Please enter your first name:');
 
@@ -49,14 +54,14 @@
             userName = input.trim();
         }
 
-        // Save the username in this application's storage.
+        // Store username for subsequent visits.
         try {
             localStorage.setItem(USER_KEY, userName);
         } catch {
             console.warn('Unable to save username.');
         }
 
-        // Remove the query string if one was supplied.
+        // Remove query string after processing.
         if (queryName) {
             window.history.replaceState(
                 {},
@@ -69,12 +74,29 @@
     }
 
     // --------------------------------------------------
+    // Initialize volunteer
+    // --------------------------------------------------
+
+    const userName = getUserName();
+
+    if (!userName) {
+        list.textContent =
+            'No volunteer assigned. Please open your personalized link.';
+
+        summary.textContent = '';
+        empty.hidden = true;
+
+        return;
+    }
+
+    // --------------------------------------------------
     // Load contacts assigned to this volunteer
     // --------------------------------------------------
 
     const data = Array.isArray(window.DAILY_CONTACTS)
         ? window.DAILY_CONTACTS
             .filter(contact =>
+                contact &&
                 typeof contact.userName === 'string' &&
                 contact.userName.trim().toLowerCase() ===
                     userName.toLowerCase()
@@ -95,7 +117,7 @@
             JSON.parse(localStorage.getItem(KEY) || '[]')
         );
     } catch {
-        // Storage unavailable
+        console.warn('Unable to restore contacted status.');
     }
 
     // --------------------------------------------------
@@ -174,7 +196,7 @@
             sms.href =
                 `sms:${normalized}?body=${encodeURIComponent(MESSAGE)}`;
 
-            // Preserve Android PWA compatibility fix
+            // Preserve Android PWA compatibility fix.
             sms.addEventListener('click', event => {
                 event.preventDefault();
                 window.location.href = sms.href;
@@ -220,7 +242,7 @@
     }
 
     // --------------------------------------------------
-    // Initialize
+    // Initialize application
     // --------------------------------------------------
 
     render();
