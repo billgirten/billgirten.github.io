@@ -37,12 +37,18 @@
         <header style='text-align: center;'>
             <h1>Today's outreach list</h1>
         </header>
-        <section class="panel">
-            <p id="summary" aria-live="polite"></p>
+    <section class="panel">
+        <p id="summary" aria-live="polite"></p>
+
+        <div class="contact-scroll">
             <div id="list"></div>
-            <p id="empty" hidden>No pending contacts in this batch.</p>
-        </section>
-        <footer>Sending a message is confirmed manually. Your progress is saved on this device.</footer>
+        </div>
+
+        <p id="empty" hidden>
+            No pending contacts in this batch.
+        </p>
+    </section>
+    <footer>Sending a message is confirmed manually. Your progress is saved on this device.</footer>
     </main>
     <script src="phones.js"></script>
     <script src="app.js"></script>
